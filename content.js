@@ -41,7 +41,28 @@ window.CONTENT = {
       "Yayınlarım ve projelerim; bilgi ve iletişim teknolojilerinin eğitimde kullanımı, öğretmenlerin dijital yeterlikleri, ölçme ve değerlendirme, program değerlendirme ve uzaktan eğitim konularında yoğunlaşmaktadır. Son yıllarda beden eğitimi ve spor alanıyla ilgili çalışmalar da yer almaktadır.",
       "Bu sayfada makalelerime, kitaplarıma, bildirilerime, projelerime ve verdiğim derslere ulaşabilirsiniz."
     ],
-    showCounts: true
+    showCounts: true,
+    featuredProjectsTitle: "Erasmus+ iş birlikleri",
+    featuredProjects: [
+      {
+        "label": "HUZEM",
+        "title": "Digital learning that empowers educators.",
+        "description": "Advancing faculty development, AI-assisted pedagogy, competency-based assessment, and quality assurance since 2013 — connected through Erasmus+.",
+        "url": "https://mkemalaydin.github.io/huzem/"
+      },
+      {
+        "label": "Sport",
+        "title": "Sport that brings people together.",
+        "description": "An accredited faculty fostering European champions, outdoor & alpine education, and inclusive community sport — connected through Erasmus+.",
+        "url": "https://mkemalaydin.github.io/sport/"
+      },
+      {
+        "label": "PET4IN",
+        "title": "Petanque: Connecting Communities Through Inclusion",
+        "description": "We want to bring petanque to people who rarely get a place in sport: international students, people with disabilities and those facing economic barriers. Clubs, universities and communities playing side by side, in three countries, over 24 months.",
+        "url": "https://mkemalaydin.github.io/pet4in/"
+      }
+    ]
   },
 
   /* 3) ÖZGEÇMİŞ SAYFASI */

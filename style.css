@@ -320,6 +320,56 @@ p {
   line-height: 1.2;
 }
 
+.featured-projects {
+  margin-top: 2rem;
+}
+
+.featured-projects h2 {
+  margin-top: 0;
+}
+
+.project-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: .9rem;
+}
+
+.project-card {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.project-card .project-label {
+  margin-bottom: .35rem;
+  color: var(--link);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.project-card h3 {
+  margin: 0 0 .45rem;
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
+
+.project-card h3 a {
+  text-decoration: none;
+}
+
+.project-card h3 a:hover {
+  text-decoration: underline;
+}
+
+.project-card > p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
 .search {
   width: 100%;
   margin: .3rem 0 1rem;

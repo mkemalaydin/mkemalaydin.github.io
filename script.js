@@ -106,6 +106,14 @@
     let out = `<h1>${esc(h.heading)}</h1>` + (h.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join("");
     if (h.showCounts) out += `<div class="counts">${sections.filter(s => s.type === "list" && (s.items || []).length)
       .map(s => `<a href="#${esc(s.id)}"><b>${s.items.length}</b>${esc(s.title)}</a>`).join("")}</div>`;
+    if (h.featuredProjects && h.featuredProjects.length) {
+      out += `<section class="featured-projects"><h2>${esc(h.featuredProjectsTitle || "Uluslararası projeler")}</h2>
+        <div class="project-cards">${h.featuredProjects.map(project => `<article class="project-card">
+          ${project.label ? `<p class="project-label">${esc(project.label)}</p>` : ""}
+          <h3><a href="${esc(project.url)}" target="_blank" rel="noopener">${esc(project.title)}</a></h3>
+          <p>${esc(project.description)}</p>
+        </article>`).join("")}</div></section>`;
+    }
     return out;
   };
   function route() {
