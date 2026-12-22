@@ -28,11 +28,30 @@
   const closeMenu = () => {
     navLinks.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
+    navLinks.querySelectorAll(".nav-dropdown.open").forEach(dropdown => {
+      dropdown.classList.remove("open");
+      dropdown.querySelector(".nav-dropdown-toggle").setAttribute("aria-expanded", "false");
+    });
   };
   menuToggle.onclick = () => {
     const isOpen = navLinks.classList.toggle("open");
     menuToggle.setAttribute("aria-expanded", String(isOpen));
   };
+  navLinks.addEventListener("click", event => {
+    const toggle = event.target.closest(".nav-dropdown-toggle");
+    if (!toggle) return;
+    event.preventDefault();
+    const dropdown = toggle.closest(".nav-dropdown");
+    const isOpen = dropdown.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+  document.addEventListener("click", event => {
+    if (event.target.closest(".nav-dropdown")) return;
+    document.querySelectorAll(".nav-dropdown.open").forEach(dropdown => {
+      dropdown.classList.remove("open");
+      dropdown.querySelector(".nav-dropdown-toggle").setAttribute("aria-expanded", "false");
+    });
+  });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") closeMenu();
   });
@@ -43,7 +62,16 @@
   const sections = C.sections.filter(s => s.show !== false);
   const nav = sections.map(s => [s.id, s.title]);
   if (C.cv && C.cv.show !== false) nav.push(["cv", C.cv.title || "Özgeçmiş"]);
-  $("navLinks").innerHTML = nav.map(([id, t]) => `<li><a href="#${esc(id)}">${esc(t)}</a></li>`).join("");
+  const trips = C.trips && C.trips.show !== false ? C.trips : null;
+  $("navLinks").innerHTML = nav.map(([id, t]) => `<li><a href="#${esc(id)}">${esc(t)}</a></li>`).join("") +
+    (trips ? `<li class="nav-dropdown">
+      <button class="nav-dropdown-toggle" type="button" aria-expanded="false">
+        ${esc(trips.title)} <span aria-hidden="true">⌄</span>
+      </button>
+      <ul class="nav-dropdown-menu">
+        ${trips.items.map(trip => `<li><a href="#${esc(trip.id)}">${esc(trip.location || trip.title)}</a></li>`).join("")}
+      </ul>
+    </li>` : "");
 
   const ic = {
     pin: "M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z",
@@ -116,11 +144,112 @@
     }
     return out;
   };
+  const tripsHTML = () => {
+    if (!trips) return homeHTML();
+    return `<h1>${esc(trips.title)}</h1><div class="trip-cards">${trips.items.map(trip =>
+      `<article class="trip-card">
+        ${trip.images && trip.images.length ? `<a class="trip-card-image" href="#${esc(trip.id)}"><img src="${esc(trip.images[0])}" alt="${esc(trip.location || trip.title)}" loading="lazy"></a>` : ""}
+        <div class="trip-card-body">
+          ${trip.location ? `<p class="trip-location">${esc(trip.location)}</p>` : ""}
+          <h2><a href="#${esc(trip.id)}">${esc(trip.title)}</a></h2>
+          ${trip.date ? `<p class="trip-date">${esc(trip.date)}</p>` : ""}
+        </div>
+      </article>`).join("")}</div>`;
+  };
+  const tripHTML = trip => `<article class="trip-detail">
+    <h1>${esc(trip.title)}</h1>
+    ${trip.location || trip.date ? `<p class="trip-meta">${[trip.location, trip.date].filter(Boolean).map(esc).join(" · ")}</p>` : ""}
+    <div class="trip-text">${(trip.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join("")}</div>
+    ${trip.images && trip.images.length ? `<h2>Etkinlikten Görseller</h2>
+      <div class="trip-gallery" data-lightbox-gallery>${trip.images.map((src, index) =>
+        `<button type="button" class="trip-photo" data-lightbox-index="${index}" title="Görseli büyüt">
+          <img src="${esc(src)}" alt="${esc(trip.location || trip.title)} - Görsel ${index + 1}" loading="lazy">
+        </button>`).join("")}</div>` : ""}
+  </article>`;
+  let lightbox = null;
+  let lightboxImages = [];
+  let lightboxIndex = 0;
+  let lightboxTrigger = null;
+
+  function openLightbox(images, index, trigger) {
+    if (!images.length) return;
+    lightboxImages = images;
+    lightboxIndex = index;
+    lightboxTrigger = trigger;
+    if (!lightbox) {
+      lightbox = document.createElement("div");
+      lightbox.className = "lightbox";
+      lightbox.setAttribute("role", "dialog");
+      lightbox.setAttribute("aria-modal", "true");
+      lightbox.setAttribute("aria-label", "Görsel önizleme");
+      lightbox.innerHTML = `
+        <button type="button" class="lightbox-close" aria-label="Kapat">×</button>
+        <button type="button" class="lightbox-prev" aria-label="Önceki görsel">‹</button>
+        <figure class="lightbox-figure">
+          <img class="lightbox-image" src="" alt="">
+          <figcaption class="lightbox-caption"></figcaption>
+        </figure>
+        <button type="button" class="lightbox-next" aria-label="Sonraki görsel">›</button>`;
+      document.body.appendChild(lightbox);
+      lightbox.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+      lightbox.querySelector(".lightbox-prev").addEventListener("click", () => changeLightbox(-1));
+      lightbox.querySelector(".lightbox-next").addEventListener("click", () => changeLightbox(1));
+      lightbox.addEventListener("click", event => {
+        if (event.target === lightbox) closeLightbox();
+      });
+    }
+    updateLightbox();
+    lightbox.classList.add("open");
+    document.body.classList.add("lightbox-open");
+    lightbox.querySelector(".lightbox-close").focus();
+  }
+
+  function updateLightbox() {
+    if (!lightbox || !lightboxImages.length) return;
+    lightboxIndex = (lightboxIndex + lightboxImages.length) % lightboxImages.length;
+    const image = lightbox.querySelector(".lightbox-image");
+    const caption = lightbox.querySelector(".lightbox-caption");
+    image.src = lightboxImages[lightboxIndex];
+    image.alt = `Görsel ${lightboxIndex + 1}`;
+    caption.textContent = `${lightboxIndex + 1} / ${lightboxImages.length}`;
+  }
+
+  function changeLightbox(direction) {
+    lightboxIndex += direction;
+    updateLightbox();
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("open");
+    document.body.classList.remove("lightbox-open");
+    if (lightboxTrigger) lightboxTrigger.focus();
+  }
+
+  function setupLightbox() {
+    document.querySelectorAll("[data-lightbox-gallery]").forEach(gallery => {
+      const buttons = [...gallery.querySelectorAll("[data-lightbox-index]")];
+      const images = buttons.map(button => button.querySelector("img").src);
+      buttons.forEach((button, index) => {
+        button.onclick = () => openLightbox(images, index, button);
+      });
+    });
+  }
+
+  document.addEventListener("keydown", event => {
+    if (!lightbox || !lightbox.classList.contains("open")) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") changeLightbox(-1);
+    if (event.key === "ArrowRight") changeLightbox(1);
+  });
   function route() {
     const id = location.hash.slice(1) || "home";
     const s = sections.find(x => x.id === id);
+    const trip = trips ? trips.items.find(x => x.id === id) : null;
     let html;
     if (id === "cv" && C.cv && C.cv.show !== false) html = cvHTML();
+    else if (id === "gezilerim" && trips) html = tripsHTML();
+    else if (trip) html = tripHTML(trip);
     else if (s) html = `<h1>${esc(s.title)}</h1>${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ""}` +
       (s.type === "teaching" ? teachingHTML(s) : listHTML(s));
     else html = homeHTML();
@@ -138,7 +267,12 @@
       document.querySelectorAll("[data-list] li").forEach(li => li.style.display = li.dataset.s.includes(q) ? "" : "none");
       document.querySelectorAll(".grp").forEach(g => g.style.display = [...g.querySelectorAll("li")].some(l => l.style.display !== "none") ? "" : "none");
     };
+    setupLightbox();
     document.querySelectorAll(".nav-links a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+    document.querySelectorAll(".nav-dropdown").forEach(dropdown => {
+      const containsActiveTrip = trips && trips.items.some(item => "#" + item.id === location.hash);
+      dropdown.classList.toggle("active", containsActiveTrip);
+    });
     closeMenu();
     window.scrollTo(0, 0);
   }

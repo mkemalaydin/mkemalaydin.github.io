@@ -98,6 +98,36 @@ window.CONTENT = {
     ]
   },
 
+  trips: {
+    show: true,
+    title: "Gezilerim",
+    items: [
+      {
+        id: "bruksel-erasmus-sport-2027",
+        title: "Spor Bilimleri Fakültemizden Brüksel’de Uluslararası Proje ve İş Birliği Temasları",
+        location: "Brüksel, Belçika",
+        date: "18 Aralık 2026",
+        paragraphs: [
+          "Fakültemiz Erasmus+ Koordinatörü Doç. Dr. M. Kemal Aydın, 18 Aralık 2026 tarihinde Belçika’nın başkenti Brüksel’de düzenlenen Erasmus+ Sport Info Day 2027 etkinliğine davetli olarak katıldı.",
+          "Avrupa Komisyonu, Eğitim ve Kültür Merkezi Yürütme Ajansı (EACEA) tarafından düzenlenen etkinlikte, Avrupa spor politikaları, Erasmus+ Programı’nın 2027 yılı spor alanındaki proje çağrıları, finansman fırsatları ve uluslararası iş birliği olanakları ele alındı.",
+          "Avrupa’nın farklı ülkelerinden üniversiteleri, spor federasyonlarını, spor kuruluşlarını ve diğer ilgili paydaşları bir araya getiren etkinlik, uluslararası iş birliği ağlarının genişletilmesi ve yeni proje ortaklıklarının geliştirilmesi açısından önemli bir fırsat sundu.",
+          "Etkinlik kapsamında Fransa Erasmus+ Ulusal Ajansı, Avrupa Binicilik Federasyonu (EEF), İrlanda merkezli INSIDE EU Derneği ve İtalya merkezli Euphoria eğitim kuruluşu başta olmak üzere çok sayıda Avrupalı kuruluşun temsilcileriyle görüşmeler gerçekleştirildi. Bu görüşmelerde Erasmus+ Programı kapsamında geliştirilebilecek ortak projeler, potansiyel proje ortaklıkları ve kurumlar arası iş birliği olanakları değerlendirildi.",
+          "Fakültemizin uluslararasılaşma hedefleri doğrultusunda Avrupa’daki iş birliği ağlarımızı genişletmeye, uluslararası proje geliştirme kapasitemizi güçlendirmeye ve spor alanında yeni Erasmus+ projeleri geliştirmeye devam ediyoruz."
+        ],
+        images: [
+          "yurt_disi_etkinlik/sportsday2027-1.jpeg",
+          "yurt_disi_etkinlik/sportsday2027-2.jpeg",
+          "yurt_disi_etkinlik/sportsday2027-3.jpeg",
+          "yurt_disi_etkinlik/sportsday2027-4.jpeg",
+          "yurt_disi_etkinlik/sportsday2027-5.jpeg",
+          "yurt_disi_etkinlik/sportsday2027-6.jpeg",
+          "yurt_disi_etkinlik/sportsday2027-7.jpeg",
+          "yurt_disi_etkinlik/sportsday2027-8.jpeg"
+        ]
+      }
+    ]
+  },
+
   /* 4) LİSTE BÖLÜMLERİ (menüde bu sırayla görünür)
      Yeni kayıt: bir satırı kopyalayıp yapıştırın, değerleri değiştirin.
        title: başlık | authors: yazarlar | venue: dergi/kongre/yayınevi | year: yıl
@@ -210,28 +240,6 @@ window.CONTENT = {
       {"title": "	Akademik yılmazlık ve akademik başarı arasındaki ilişkide sporun düzenleyici rolü", "authors": "Merve Nur Şapolya", "venue": "Hitit Üniversitesi", "year": "2023", "tags": "Yüksek Lisans", "url": ""}
     ]
     },
-
-   { id: "webuygulamalar", title: "Web Uygulamalarım", show: true, type: "list", groupByYear: false,
-       intro: "Web Uygulamalarım",
-       items: [
-      {
-        "title": "Ölçme Değerlendirme Yönetim Sistemi", 
-        "authors": "", 
-        "venue": "", 
-        "year": "", 
-        "tags": "Dış Bağlantı", 
-        "url": "https://mkemalaydin.github.io/odys/"
-      },
-      {
-        "title": "YÖKAK Avrasya", 
-        "authors": "", 
-        "venue": "", 
-        "year": "", 
-        "tags": "Dış Bağlantı", 
-        "url": "https://mkemalaydin.github.io/avrasya/"
-      }
-    ]
-    }
 
   ]
 };
